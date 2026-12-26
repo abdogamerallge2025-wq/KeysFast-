@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Keys Fast</title>
+  <link rel="icon" type="image/x-icon" href="keys-fast-icon.ico?v=1">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="container nav">
+      <a class="brand" href="#" aria-label="Keys Fast الرئيسية" data-i18n-aria-label="brandLabel">
+        <span class="brand-mark">K</span>
+        <span>Keys Fast</span>
+      </a>
+      <nav class="nav-links" aria-label="التنقل الرئيسي" data-i18n-aria-label="mainNavigation">
+        <a class="active" href="#" data-i18n="home">الرئيسية</a>
+        <a href="#games" data-i18n="games">الألعاب</a>
+        <a href="#subscriptions" data-i18n="subscriptions">الاشتراكات</a>
+        <a href="#cards" data-i18n="cards">البطاقات</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="language-toggle" id="languageToggle" type="button" aria-label="Switch to English">EN</button>
+        <button class="icon-btn" id="searchBtn" aria-label="بحث" data-i18n-aria-label="search">
+          <svg viewBox="0 0 24 24"><path d="M21 21l-4.35-4.35m1.35-5.15a6.5 6.5 0 1 1-13 0 6.5 6.5 0 0 1 13 0z"/></svg>
+        </button>
+        <button class="icon-btn" id="cartBtn" aria-label="السلة" data-i18n-aria-label="cart">
+          <svg viewBox="0 0 24 24"><path d="M3 3h2l2.4 11.2a2 2 0 0 0 2 1.6h7.8a2 2 0 0 0 2-1.6L21 7H6m3 13h.01M18 20h.01"/></svg>
+          <span class="cart-count" id="cartCount">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-orb orb-one"></div>
+      <div class="hero-orb orb-two"></div>
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <h1 data-i18n="heroTitle">اكتشف <em>أفضل</em><br>ألعابك المفضلة</h1>
+          <p data-i18n="heroDescription">تصفح الألعاب وأقرأ تفاصيلها، ثم انتقل إلى المتجر الرسمي عبر رابطنا التابع بأمان.</p>
+          <div class="hero-actions">
+            <a class="primary-btn" href="#games"><span data-i18n="browseGames">تصفح الألعاب</span> <span>←</span></a>
+          </div>
+        </div>
+        <div class="hero-art" aria-label="ألعاب رقمية" data-i18n-aria-label="digitalGames">
+          <div class="glow"></div>
+          <div class="console-card">
+            <div class="console-screen">
+              <div class="game-logo">PLAY</div>
+              <div class="game-label">DISCOVER GAMES</div>
+            </div>
+            <div class="controller">
+              <div class="controller-body">
+                <span class="dpad"></span>
+                <span class="stick"></span>
+                <span class="buttons"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="container section" id="games">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker" data-i18n="gamesKicker">اختياراتنا لك</span>
+          <h2 data-i18n="games">الألعاب</h2>
+        </div>
+      </div>
+      <div class="product-grid" id="productGrid"></div>
+    </section>
+
+    <section class="container section" id="subscriptions">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker" data-i18n="subscriptionsKicker">الخدمات الرقمية</span>
+          <h2 data-i18n="subscriptions">الاشتراكات</h2>
+        </div>
+      </div>
+      <div class="subscription-grid">
+        <button class="subscription-card" type="button" data-open-game-pass>
+          <img src="xbox-game-pass.png" alt="Xbox Game Pass">
+          <span class="subscription-name">Xbox Game Pass</span>
+          <span class="subscription-caption" data-i18n="choosePlanDuration">اختر الباقة والمدة</span>
+        </button>
+      </div>
+    </section>
+
+    <section class="container section" id="cards">
+      <div class="section-head">
+        <div>
+          <span class="section-kicker" data-i18n="cardsKicker">بطاقات رقمية</span>
+          <h2 data-i18n="cards">البطاقات</h2>
+        </div>
+      </div>
+      <div class="subscription-grid">
+        <button class="subscription-card steam-gift-card" type="button" data-open-steam-cards>
+          <img src="steam-gift-card.png" alt="بطاقة هدايا Steam" data-i18n-alt="steamCards">
+          <span class="subscription-name" data-i18n="steamCards">بطاقات Steam</span>
+          <span class="subscription-caption" data-i18n="chooseRegionValue">اختر الريجن والقيمة</span>
+        </button>
+        <button class="subscription-card steam-gift-card ps-store-gift-card" type="button" data-open-ps-store-cards>
+          <img src="ps-store-gift-card.png" alt="بطاقة PlayStation Store" data-i18n-alt="psCards">
+          <span class="subscription-name" data-i18n="psCards">بطاقات PS Store</span>
+          <span class="subscription-caption" data-i18n="chooseRegionValue">اختر الريجن والقيمة</span>
+        </button>
+        <button class="subscription-card steam-gift-card xbox-gift-card" type="button" data-open-xbox-cards>
+          <img src="xbox-gift-card.webp" alt="بطاقة هدايا Xbox" data-i18n-alt="xboxCards">
+          <span class="subscription-name" data-i18n="xboxCards">بطاقات Xbox</span>
+          <span class="subscription-caption" data-i18n="chooseRegionValue">اختر الريجن والقيمة</span>
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <div class="search-panel" id="searchPanel" aria-hidden="true">
+    <button class="close-search" id="closeSearch" aria-label="إغلاق" data-i18n-aria-label="close">×</button>
+    <input type="search" id="searchInput" placeholder="ابحث عن لعبة أو بطاقة..." aria-label="بحث" data-i18n-placeholder="searchPlaceholder" data-i18n-aria-label="search">
+  </div>
+
+  <div class="details-overlay" id="detailsOverlay" aria-hidden="true">
+    <article class="game-details" id="gameDetails"></article>
+  </div>
+
+  <div class="cart-overlay" id="cartOverlay"></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-hidden="true">
+    <div class="cart-head">
+      <h2 data-i18n="gameList">قائمة الألعاب</h2>
+      <button id="closeCart" aria-label="إغلاق" data-i18n-aria-label="close">×</button>
+    </div>
+    <div class="cart-items" id="cartItems">
+      <div class="empty-cart">
+        <span>🎮</span>
+        <p data-i18n="emptyList">القائمة فارغة حالياً</p>
+      </div>
+    </div>
+  </aside>
+
+  <script src="script.js"></script>
+</body>
+</html>
