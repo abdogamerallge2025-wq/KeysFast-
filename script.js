@@ -22,6 +22,13 @@ const translations = {
     choosePlanDuration: "اختر الباقة والمدة",
     chooseRegionValue: "اختر الريجن والقيمة",
     searchPlaceholder: "ابحث عن لعبة أو بطاقة...",
+    clearSearch: "مسح البحث",
+    searchResults: "نتائج البحث",
+    noResults: "لا توجد نتائج مطابقة",
+    tryAnotherSearch: "جرّب اسم لعبة أو منصة أو بطاقة",
+    popularSearches: "عمليات بحث مقترحة",
+    subscription: "اشتراك",
+    giftCard: "بطاقة هدايا",
     gameList: "قائمة الألعاب",
     emptyList: "القائمة فارغة حالياً",
     details: "عرض تفاصيل",
@@ -51,7 +58,10 @@ const translations = {
     switchLanguage: "Switch to English",
     languageButton: "EN",
     unavailable: "غير متوفر حاليًا",
-    remove: "حذف"
+    remove: "حذف",
+    quickLinks: "روابط سريعة",
+    contactUs: "تواصل معنا",
+    rightsReserved: "جميع الحقوق محفوظة"
   },
   en: {
     brandLabel: "Keys Fast home",
@@ -76,6 +86,13 @@ const translations = {
     choosePlanDuration: "Choose a plan and duration",
     chooseRegionValue: "Choose a region and value",
     searchPlaceholder: "Search games or cards...",
+    clearSearch: "Clear search",
+    searchResults: "Search results",
+    noResults: "No matching results",
+    tryAnotherSearch: "Try a game name, platform, or card",
+    popularSearches: "Suggested searches",
+    subscription: "Subscription",
+    giftCard: "Gift card",
     gameList: "Game list",
     emptyList: "Your list is empty",
     details: "View details",
@@ -105,7 +122,10 @@ const translations = {
     switchLanguage: "التبديل إلى العربية",
     languageButton: "عربي",
     unavailable: "Currently unavailable",
-    remove: "Remove"
+    remove: "Remove",
+    quickLinks: "Quick links",
+    contactUs: "Contact us",
+    rightsReserved: "All rights reserved"
   }
 };
 
@@ -115,6 +135,9 @@ let activeDetailsRenderer = null;
 function t(key) {
   return translations[currentLanguage][key] || key;
 }
+
+const footerYear = document.querySelector("#footerYear");
+if (footerYear) footerYear.textContent = new Date().getFullYear();
 
 const products = [
   {
@@ -831,26 +854,234 @@ function openGamePassDetails() {
 
 const searchPanel = document.querySelector("#searchPanel");
 const searchInput = document.querySelector("#searchInput");
+const searchResults = document.querySelector("#searchResults");
+const clearSearch = document.querySelector("#clearSearch");
+
+function normalizeSearchText(value) {
+  return String(value)
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[أإآا]/g, "ا")
+    .replace(/ة/g, "ه")
+    .replace(/ى/g, "ي")
+    .replace(/ـ/g, "")
+    .replace(/[^a-z0-9\u0600-\u06ff]+/g, " ")
+    .trim();
+}
+
+function escapeSearchHtml(value) {
+  return String(value)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+function getSearchItems() {
+  const gameItems = products.map(product => {
+    const editions = product.editions ? product.editions.map(edition => edition.name).join(" ") : "";
+    const variants = product.editions
+      ? product.editions.flatMap(edition => edition.variants.map(variant => variant.name)).join(" ")
+      : "";
+    return {
+      type: "game",
+      code: product.code,
+      name: product.name,
+      meta: `${product.platform} · ${product.genre}`,
+      keywords: `${product.name} ${product.platform} ${product.genre} ${product.genreEn || ""} ${product.description} ${product.descriptionEn || ""} ${editions} ${variants}`,
+      image: product.image
+    };
+  });
+
+  return [
+    ...gameItems,
+    {
+      type: "subscription",
+      code: "game-pass",
+      name: "Xbox Game Pass",
+      meta: t("subscription"),
+      keywords: "xbox game pass subscription اشتراك باقة xbox",
+      image: "xbox-game-pass.png"
+    },
+    {
+      type: "steam",
+      code: "steam",
+      name: t("steamCards"),
+      meta: t("giftCard"),
+      keywords: "steam gift cards بطاقة هدايا steam قيم",
+      image: "steam-gift-card.png"
+    },
+    {
+      type: "ps-store",
+      code: "ps-store",
+      name: t("psCards"),
+      meta: t("giftCard"),
+      keywords: "ps store playstation store gift cards بطاقة بلايستيشن",
+      image: "ps-store-gift-card.png"
+    },
+    {
+      type: "xbox-card",
+      code: "xbox-card",
+      name: t("xboxCards"),
+      meta: t("giftCard"),
+      keywords: "xbox gift cards بطاقة هدايا xbox",
+      image: "xbox-gift-card.webp"
+    }
+  ];
+}
+
+function filterSearchItems(query) {
+  const normalizedQuery = normalizeSearchText(query);
+  if (!normalizedQuery) return getSearchItems().slice(0, 7);
+
+  const terms = normalizedQuery.split(" ").filter(Boolean);
+  return getSearchItems()
+    .map(item => {
+      const haystack = normalizeSearchText(`${item.name} ${item.meta} ${item.keywords}`);
+      const matchedTerms = terms.filter(term => haystack.includes(term)).length;
+      return { item, matchedTerms };
+    })
+    .filter(result => result.matchedTerms > 0)
+    .sort((a, b) => {
+      if (b.matchedTerms !== a.matchedTerms) return b.matchedTerms - a.matchedTerms;
+      const aExact = normalizeSearchText(a.item.name).startsWith(normalizedQuery) ? 1 : 0;
+      const bExact = normalizeSearchText(b.item.name).startsWith(normalizedQuery) ? 1 : 0;
+      return bExact - aExact;
+    })
+    .map(result => result.item)
+    .slice(0, 10);
+}
+
+function renderSearchResults(query) {
+  const items = filterSearchItems(query);
+  clearSearch.hidden = !query.trim();
+
+  if (!query.trim()) {
+    searchResults.innerHTML = `
+      <div class="search-heading">${t("popularSearches")}</div>
+      ${items.map((item, index) => `
+        <button class="search-result" type="button" role="option" data-search-type="${item.type}" data-search-code="${escapeSearchHtml(item.code)}" aria-selected="${index === 0}">
+          <img src="${escapeSearchHtml(item.image)}" alt="">
+          <span><strong>${escapeSearchHtml(item.name)}</strong><small>${escapeSearchHtml(item.meta)}</small></span>
+          <b>←</b>
+        </button>
+      `).join("")}
+    `;
+    return;
+  }
+
+  if (!items.length) {
+    searchResults.innerHTML = `
+      <div class="no-search-results">
+        <span>⌕</span>
+        <strong>${t("noResults")}</strong>
+        <small>${t("tryAnotherSearch")}</small>
+      </div>
+    `;
+    return;
+  }
+
+  searchResults.innerHTML = items.map((item, index) => `
+    <button class="search-result" type="button" role="option" data-search-type="${item.type}" data-search-code="${escapeSearchHtml(item.code)}" aria-selected="${index === 0}">
+      <img src="${escapeSearchHtml(item.image)}" alt="">
+      <span><strong>${escapeSearchHtml(item.name)}</strong><small>${escapeSearchHtml(item.meta)}</small></span>
+      <b>←</b>
+    </button>
+  `).join("");
+}
+
+function openSearchResult(item) {
+  closeSearchPanel();
+  if (item.dataset.searchType === "game") openGameDetails(item.dataset.searchCode);
+  if (item.dataset.searchType === "subscription") openGamePassDetails();
+  if (item.dataset.searchType === "steam") openSteamCardDetails();
+  if (item.dataset.searchType === "ps-store") openPsStoreCardDetails();
+  if (item.dataset.searchType === "xbox-card") openXboxCardDetails();
+}
+
+function closeSearchPanel() {
+  searchPanel.classList.remove("open");
+  searchPanel.setAttribute("aria-hidden", "true");
+}
+
 document.querySelector("#searchBtn").addEventListener("click", () => {
   searchPanel.classList.add("open");
   searchPanel.setAttribute("aria-hidden", "false");
+  renderSearchResults(searchInput.value);
   searchInput.focus();
 });
-document.querySelector("#closeSearch").addEventListener("click", () => {
-  searchPanel.classList.remove("open");
-  searchPanel.setAttribute("aria-hidden", "true");
-});
+document.querySelector("#closeSearch").addEventListener("click", closeSearchPanel);
 searchPanel.addEventListener("click", event => {
   if (event.target === searchPanel) {
-    searchPanel.classList.remove("open");
+    closeSearchPanel();
   }
 });
 searchInput.addEventListener("input", () => {
   const query = searchInput.value.trim().toLowerCase();
-  renderProducts(products.filter(product =>
-    product.name.toLowerCase().includes(query) ||
-    product.platform.toLowerCase().includes(query)
-  ));
+  const normalizedQuery = normalizeSearchText(query);
+  renderSearchResults(searchInput.value);
+  renderProducts(normalizedQuery
+    ? filterSearchItems(query).filter(item => item.type === "game").map(item => products.find(product => product.code === item.code)).filter(Boolean)
+    : products
+  );
+});
+
+clearSearch.addEventListener("click", () => {
+  searchInput.value = "";
+  renderSearchResults("");
+  renderProducts(products);
+  searchInput.focus();
+});
+
+searchResults.addEventListener("click", event => {
+  const result = event.target.closest(".search-result");
+  if (result) openSearchResult(result);
+});
+
+searchResults.addEventListener("keydown", event => {
+  const result = event.target.closest(".search-result");
+  if (!result) return;
+  const results = Array.from(searchResults.querySelectorAll(".search-result"));
+  const index = results.indexOf(result);
+
+  if (event.key === "Enter") {
+    event.preventDefault();
+    openSearchResult(result);
+  }
+  if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+    event.preventDefault();
+    const direction = event.key === "ArrowDown" ? 1 : -1;
+    results[(index + direction + results.length) % results.length].focus();
+  }
+});
+
+searchInput.addEventListener("keydown", event => {
+  const results = Array.from(searchResults.querySelectorAll(".search-result"));
+  if (!results.length) return;
+  const activeIndex = results.findIndex(item => item === document.activeElement);
+
+  if (event.key === "Enter") {
+    event.preventDefault();
+    openSearchResult(results[activeIndex >= 0 ? activeIndex : 0]);
+  }
+
+  if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+    event.preventDefault();
+    const direction = event.key === "ArrowDown" ? 1 : -1;
+    const nextIndex = activeIndex >= 0
+      ? (activeIndex + direction + results.length) % results.length
+      : direction > 0 ? 0 : results.length - 1;
+    results[nextIndex].focus();
+  }
+});
+
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape" && searchPanel.classList.contains("open")) {
+    closeSearchPanel();
+    searchInput.value = "";
+    renderProducts(products);
+  }
 });
 
 function openGameDetails(code) {
@@ -1131,10 +1362,12 @@ function applyLanguage() {
   languageToggle.setAttribute("aria-label", t("switchLanguage"));
 
   const query = searchInput.value.trim().toLowerCase();
-  renderProducts(products.filter(product =>
-    product.name.toLowerCase().includes(query) ||
-    product.platform.toLowerCase().includes(query)
-  ));
+  const normalizedQuery = normalizeSearchText(query);
+  renderSearchResults(searchInput.value);
+  renderProducts(normalizedQuery
+    ? filterSearchItems(query).filter(item => item.type === "game").map(item => products.find(product => product.code === item.code)).filter(Boolean)
+    : products
+  );
   updateCart();
   if (activeDetailsRenderer) activeDetailsRenderer();
 }

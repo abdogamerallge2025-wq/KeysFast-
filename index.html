@@ -121,9 +121,44 @@
 
   </main>
 
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="#" aria-label="Keys Fast الرئيسية" data-i18n-aria-label="brandLabel">
+          <span class="brand-mark">K</span>
+          <span>Keys Fast</span>
+        </a>
+      </div>
+      <div class="footer-links">
+        <h3 data-i18n="quickLinks">روابط سريعة</h3>
+        <a href="#games" data-i18n="games">الألعاب</a>
+        <a href="#subscriptions" data-i18n="subscriptions">الاشتراكات</a>
+        <a href="#cards" data-i18n="cards">البطاقات</a>
+      </div>
+      <div class="footer-contact">
+        <h3 data-i18n="contactUs">تواصل معنا</h3>
+        <a href="mailto:abdogamerallge2025@gmail.com">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3zM3 6l9 7 9-7"/></svg>
+          <span>abdogamerallge2025@gmail.com</span>
+        </a>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© <span id="footerYear"></span> Keys Fast</span>
+      <span data-i18n="rightsReserved">جميع الحقوق محفوظة</span>
+    </div>
+  </footer>
+
   <div class="search-panel" id="searchPanel" aria-hidden="true">
     <button class="close-search" id="closeSearch" aria-label="إغلاق" data-i18n-aria-label="close">×</button>
-    <input type="search" id="searchInput" placeholder="ابحث عن لعبة أو بطاقة..." aria-label="بحث" data-i18n-placeholder="searchPlaceholder" data-i18n-aria-label="search">
+    <div class="search-shell" role="search">
+      <div class="search-field">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 21l-4.35-4.35m1.35-5.15a6.5 6.5 0 1 1-13 0 6.5 6.5 0 0 1 13 0z"/></svg>
+        <input type="search" id="searchInput" placeholder="ابحث عن لعبة أو بطاقة..." aria-label="بحث" aria-controls="searchResults" aria-autocomplete="list" data-i18n-placeholder="searchPlaceholder" data-i18n-aria-label="search">
+        <button class="clear-search" id="clearSearch" type="button" aria-label="مسح البحث" data-i18n-aria-label="clearSearch" hidden>×</button>
+      </div>
+      <div class="search-results" id="searchResults" role="listbox"></div>
+    </div>
   </div>
 
   <div class="details-overlay" id="detailsOverlay" aria-hidden="true">
