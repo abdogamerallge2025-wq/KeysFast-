@@ -24,7 +24,7 @@ body {
 button, input { font-family: inherit; }
 button, a { -webkit-tap-highlight-color: transparent; }
 
-.container { width: min(1180px, calc(100% - 40px)); margin-inline: auto; }
+.container { width: calc(100% - 40px); max-width: 1600px; margin-inline: auto; }
 
 .topbar {
   height: 76px;
@@ -216,6 +216,9 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .section-head { display: flex; align-items: end; justify-content: space-between; margin-bottom: 22px; }
 .section-kicker { color: var(--violet); font-size: 12px; font-weight: 800; }
 .section h2 { margin: 3px 0 0; font-size: 28px; }
+.upcoming-placeholder { min-height: 150px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; border: 1px dashed rgba(255,255,255,.12); border-radius: 14px; background: linear-gradient(135deg, rgba(138,92,255,.06), rgba(17,20,29,.7)); color: var(--muted); text-align: center; }
+.upcoming-placeholder span { color: #a989ff; font-size: 28px; }
+.upcoming-placeholder p { margin: 0; font-size: 14px; }
 .view-all { color: var(--muted); text-decoration: none; font-size: 13px; font-weight: 700; }
 .view-all span { margin-right: 8px; }
 .product-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
@@ -228,8 +231,9 @@ button, a { -webkit-tap-highlight-color: transparent; }
   transition: border-color .15s;
 }
 .product-card:hover { border-color: rgba(138,92,255,.35); }
-.product-image { aspect-ratio: 1.13 / 1; position: relative; overflow: hidden; background-color: #171923; background-size: cover; background-position: center top; }
-.product-image:before, .product-image:after { content: none; }
+.product-image { width: 100%; height: auto; aspect-ratio: 1.13 / 1; position: relative; overflow: hidden; background-color: #171923; background-size: cover; background-position: center top; background-repeat: no-repeat; }
+.product-image:before { content: none; }
+.product-image:after { content: none; }
 .product-platform-badges { position:absolute; z-index:2; top:10px; left:10px; display:flex; flex-wrap:wrap; gap:6px; direction:ltr; }
 .product-platform-badges span { padding:5px 10px; border-radius:20px; background:rgba(255,255,255,.94); color:#252831; font-size:11px; font-weight:700; }
 .product-info { padding:14px 14px 16px; }
@@ -237,6 +241,10 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .product-name { min-height:44px; margin:5px 0 10px; color:var(--text); font-size:15px; line-height:1.5; }
 .product-bottom { display:flex; align-items:center; justify-content:space-between; }
 .price { direction:ltr; text-align:right; }
+.product-platform { color:#7d8391; font-size:10px; }
+.product-name { min-height:44px; margin:5px 0 8px; color:#182033; font-size:15px; line-height:1.45; }
+.product-bottom { display:flex; align-items:center; justify-content:flex-start; }
+.price { direction:ltr; text-align:left; color:#182033; }
 .old-price { color: #777d8d; text-decoration: line-through; font-size: 10px; }
 .new-price { color:white; font-size:17px; font-weight:800; }
 .add-btn { width: 38px; height: 38px; border: 0; border-radius: 9px; background: #252936; color: white; cursor: pointer; font-size: 20px; transition: .2s; }
@@ -463,9 +471,11 @@ button, a { -webkit-tap-highlight-color: transparent; }
   .container { width:min(100% - 28px,1180px); }
   .topbar { height:68px; }
   .brand { font-size:17px; }
-  .brand-mark { width:34px; height:34px; }
-  .nav-actions { gap: 5px; }
-  .language-toggle, .icon-btn { width: 38px; min-width:38px; height:38px; }
+  .brand-mark { width:32px; height:32px; }
+  .nav-actions { gap: 3px; }
+  .language-toggle, .icon-btn { width: 34px; min-width:34px; height:34px; }
+  .icon-btn svg { width: 17px; }
+  .cart-count { top: -4px; width: 15px; height: 15px; font-size: 8px; }
   .hero { min-height: 600px; }
   .hero-grid { height:600px; grid-template-columns:1fr; align-content:start; }
   .hero-copy { padding-top:55px; text-align:center; }
@@ -477,7 +487,15 @@ button, a { -webkit-tap-highlight-color: transparent; }
   .console-card { transform:scale(.68) rotateY(-10deg); }
   .categories { height:64px; }
   .section { padding:38px 0 48px; }
-  .product-grid, .cards-grid { grid-template-columns:1fr 1fr; gap:10px; }
+  .product-grid, .cards-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap:10px; }
+  .subscription-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap:10px; }
+  .product-card, .gift-card { border-radius:16px; }
+  .product-image { aspect-ratio:1.13 / 1; margin:7px 7px 0; border-radius:12px; }
+  .product-info { min-height:128px; display:flex; flex-direction:column; padding:12px 10px 14px; }
+  .product-name { min-height:42px; margin:4px 0 6px; overflow-wrap:anywhere; text-align:center; font-size:13px; font-weight:800; line-height:1.3; }
+  .product-platform { min-height:12px; font-size:9px; text-align:center; }
+  .product-bottom { margin-top:auto; justify-content:center; }
+  .price { width:100%; text-align:center; }
   .subscription-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
   .product-name { min-height:42px; font-size:13px; }
   .section h2 { font-size:23px; }
@@ -502,16 +520,21 @@ button, a { -webkit-tap-highlight-color: transparent; }
 @media (max-width: 430px) {
   .container { width: min(100% - 20px, 1180px); }
   .brand span:last-child { font-size: 15px; }
-  .brand-mark { width: 32px; height: 32px; }
+  .brand-mark { width: 30px; height: 30px; }
   .language-toggle { font-size: 10px; }
-  .icon-btn, .language-toggle { width: 34px; min-width: 34px; height: 34px; }
+  .icon-btn, .language-toggle { width: 30px; min-width: 30px; height: 30px; }
+  .icon-btn svg { width: 16px; }
   .hero-copy { padding-inline: 4px; }
   .hero h1 { font-size: 36px; }
   .hero p { font-size: 13px; line-height: 1.7; }
   .primary-btn { width: min(220px, 100%); }
-  .product-grid, .subscription-grid { grid-template-columns: 1fr; }
+  .product-grid, .cards-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap:8px; }
+  .subscription-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap:8px; }
   .subscription-card { max-width: 100%; }
-  .product-name { min-height: 38px; }
+  .product-image { aspect-ratio:1.13 / 1; margin:5px 5px 0; border-radius:10px; }
+  .product-info { min-height:128px; padding:12px 8px 14px; }
+  .product-name { min-height:38px; margin:3px 0 5px; overflow-wrap:anywhere; font-size:12px; font-weight:800; line-height:1.25; }
+  .product-platform { font-size:8px; }
   .details-content { padding: 22px 14px; }
   .edition-selector { grid-template-columns: 1fr; }
   .pass-plan-options { grid-template-columns: 1fr; }

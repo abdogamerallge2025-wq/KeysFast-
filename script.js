@@ -4,6 +4,9 @@ const translations = {
     mainNavigation: "التنقل الرئيسي",
     home: "الرئيسية",
     games: "الألعاب",
+    upcomingGames: "الألعاب القادمة",
+    comingSoon: "قريبًا على المتجر",
+    upcomingEmpty: "ستُضاف الألعاب القادمة هنا قريبًا.",
     subscriptions: "الاشتراكات",
     cards: "البطاقات",
     search: "بحث",
@@ -68,6 +71,9 @@ const translations = {
     mainNavigation: "Main navigation",
     home: "Home",
     games: "Games",
+    upcomingGames: "Upcoming Games",
+    comingSoon: "Coming soon",
+    upcomingEmpty: "Upcoming games will be listed here soon.",
     subscriptions: "Subscriptions",
     cards: "Gift Cards",
     search: "Search",
@@ -323,6 +329,66 @@ const products = [
     descriptionEn: "A new survival horror experience in the Resident Evil series. Choose an edition and platform. PS5 offers are currently unavailable."
   },
   {
+    name: "Mafia: The Old Country",
+    platform: "PC · Xbox Series X|S",
+    price: "$14.82",
+    code: "MAFIAOLDCOUNTRY",
+    image: "mafia-the-old-country.jpg",
+    genre: "أكشن · مغامرة",
+    release: "Standard وDefinitive Edition",
+    affiliateLink: "",
+    editions: [
+      {
+        name: "Standard Edition",
+        variants: [
+          { name: "PC", price: "$14.82", affiliateLink: "https://www.g2a.com/n/538" },
+          { name: "Xbox Series X|S", price: "$32.95", affiliateLink: "https://www.g2a.com/n/539" }
+        ]
+      },
+      {
+        name: "Definitive Edition",
+        variants: [
+          { name: "PC", price: "$44.14", affiliateLink: "https://www.g2a.com/n/540" },
+          { name: "Xbox Series X|S", price: "$62.64", affiliateLink: "https://www.g2a.com/n/541" }
+        ]
+      }
+    ],
+    description: "مغامرة أكشن تدور أحداثها في عالم Mafia. اختر النسخة والمنصة المناسبة لمتابعة عرض الشراء.",
+    genreEn: "Action · Adventure",
+    releaseEn: "Standard and Definitive Edition",
+    descriptionEn: "An action-adventure set in the world of Mafia. Choose an edition and platform to view its purchase offer."
+  },
+  {
+    name: "Battlefield 6",
+    platform: "PC · Xbox Series X|S",
+    price: "$26.29",
+    code: "BATTLEFIELD6",
+    image: "battlefield-6.jpg",
+    genre: "تصويب · أكشن",
+    release: "Standard وYear 1 Edition",
+    affiliateLink: "",
+    editions: [
+      {
+        name: "Standard Edition",
+        variants: [
+          { name: "PC", price: "$27.58", affiliateLink: "https://www.g2a.com/n/534" },
+          { name: "Xbox Series X|S", price: "$26.29", affiliateLink: "https://www.g2a.com/n/535" }
+        ]
+      },
+      {
+        name: "Year 1 Edition",
+        variants: [
+          { name: "PC", price: "$78.61", affiliateLink: "https://www.g2a.com/n/536" },
+          { name: "Xbox Series X|S", price: "$67.38", affiliateLink: "https://www.g2a.com/n/537" }
+        ]
+      }
+    ],
+    description: "لعبة تصويب وأكشن من سلسلة Battlefield. اختر النسخة والمنصة المناسبة.",
+    genreEn: "First-person shooter · Action",
+    releaseEn: "Standard and Year 1 Edition",
+    descriptionEn: "A first-person shooter and action game in the Battlefield series. Choose an edition and platform."
+  },
+  {
     name: "Phantom Blade Zero",
     platform: "PC · PS5",
     price: "$69.03",
@@ -349,6 +415,142 @@ const products = [
     genreEn: "Action · Adventure",
     releaseEn: "Standard and Deluxe editions",
     descriptionEn: "An action-adventure game inspired by martial arts. PC prices and links are available for Standard and Deluxe; PS5 offers are currently unavailable."
+  },
+  {
+    name: "FORZA HORIZON 6",
+    platform: "PC · Xbox Series X|S",
+    price: "$58.44",
+    code: "FORZAHORIZON6",
+    image: "forza-horizon-6.jpg",
+    genre: "سباق · عالم مفتوح",
+    release: "Standard وDeluxe وPremium Edition",
+    affiliateLink: "",
+    editions: [
+      {
+        name: "Standard Edition",
+        variants: [
+          { name: "PC", price: "$58.44", affiliateLink: "https://www.g2a.com/n/548" },
+          { name: "Xbox Series X|S", price: "$58.44", affiliateLink: "https://www.g2a.com/n/548" }
+        ]
+      },
+      {
+        name: "Deluxe Edition",
+        variants: [
+          { name: "PC", price: "$77.28", affiliateLink: "https://www.g2a.com/n/549" },
+          { name: "Xbox Series X|S", price: "$77.28", affiliateLink: "https://www.g2a.com/n/549" }
+        ]
+      },
+      {
+        name: "Premium Edition",
+        variants: [
+          { name: "PC", price: "$96.84", affiliateLink: "https://www.g2a.com/n/550" },
+          { name: "Xbox Series X|S", price: "$96.84", affiliateLink: "https://www.g2a.com/n/550" }
+        ]
+      }
+    ],
+    description: "لعبة سباق عالم مفتوح متاحة للـPC وXbox Series X|S. اختر النسخة والمنصة لمشاهدة السعر ورابط الشراء.",
+    genreEn: "Racing · Open world",
+    releaseEn: "Standard, Deluxe and Premium editions",
+    descriptionEn: "An open-world racing game available for PC and Xbox Series X|S. Choose an edition and platform to view the price and purchase link."
+  },
+  {
+    name: "FORZA HORIZON 6",
+    platform: "PS5",
+    price: "قريبًا",
+    code: "FORZAHORIZON6PS5",
+    image: "forza-horizon-6.jpg",
+    genre: "سباق · عالم مفتوح",
+    release: "Standard وDeluxe وPremium Edition",
+    affiliateLink: "",
+    upcoming: true,
+    hidePurchaseAction: true,
+    description: "نسخة PS5 قادمة بنسخ Standard وDeluxe وPremium. لا توجد عروض متاحة حاليًا.",
+    genreEn: "Racing · Open world",
+    releaseEn: "Standard, Deluxe and Premium editions",
+    descriptionEn: "The PS5 edition is coming soon with Standard, Deluxe, and Premium editions. No offers are available yet."
+  },
+  {
+    name: "Fable",
+    platform: "PC · Xbox Series X|S",
+    price: "$66.10",
+    code: "FABLE",
+    image: "fable.jpg",
+    genre: "أكشن · تقمص أدوار",
+    release: "تاريخ الإصدار: 23 فبراير 2027",
+    affiliateLink: "",
+    upcoming: true,
+    editions: [
+      {
+        name: "Standard Edition",
+        variants: [
+          { name: "PC", price: "$66.10", affiliateLink: "https://www.g2a.com/n/545" },
+          { name: "Xbox Series X|S", price: "$66.10", affiliateLink: "https://www.g2a.com/n/545" }
+        ]
+      },
+      {
+        name: "Premium Edition",
+        variants: [
+          { name: "PC", price: "$89.73", affiliateLink: "https://www.g2a.com/n/546" },
+          { name: "Xbox Series X|S", price: "$89.73", affiliateLink: "https://www.g2a.com/n/546" }
+        ]
+      }
+    ],
+    description: "تاريخ الإصدار: 23 فبراير 2027. تتوفر نسختا Standard وPremium للـPC وXbox Series X|S.",
+    genreEn: "Action · Role-playing",
+    releaseEn: "Release date: February 23, 2027",
+    descriptionEn: "Release date: February 23, 2027. Standard and Premium editions are available for PC and Xbox Series X|S."
+  },
+  {
+    name: "Tomb Raider: Legacy of Atlantis",
+    platform: "PC",
+    price: "$65.05",
+    code: "TOMBRAIDERATLANTIS",
+    image: "tomb-raider-legacy-of-atlantis-trimmed.jpg",
+    genre: "مغامرة · أكشن",
+    release: "تاريخ الإصدار: 12 فبراير 2027",
+    affiliateLink: "",
+    upcoming: true,
+    editions: [
+      {
+        name: "Standard Edition",
+        variants: [
+          { name: "PC", price: "$65.05", affiliateLink: "https://www.g2a.com/n/544" }
+        ]
+      }
+    ],
+    description: "لعبة Tomb Raider القادمة. يتوفر حاليًا عرض نسخة Standard على PC.",
+    genreEn: "Adventure · Action",
+    releaseEn: "Release date: February 12, 2027",
+    descriptionEn: "The upcoming Tomb Raider game. A Standard Edition offer is currently available for PC."
+  },
+  {
+    name: "Metro 2039",
+    platform: "PC",
+    price: "$62.90",
+    code: "METRO2039",
+    image: "metro-2039.jpg",
+    genre: "تصويب · بقاء",
+    release: "تاريخ الإصدار: 4 فبراير 2027",
+    affiliateLink: "",
+    upcoming: true,
+    editions: [
+      {
+        name: "Standard Edition",
+        variants: [
+          { name: "PC", price: "$62.90", affiliateLink: "https://www.g2a.com/n/542" }
+        ]
+      },
+      {
+        name: "Deluxe Edition",
+        variants: [
+          { name: "PC", price: "$91.99", affiliateLink: "https://www.g2a.com/n/543" }
+        ]
+      }
+    ],
+    description: "الجزء القادم من سلسلة Metro. اختر النسخة لمشاهدة السعر ورابط الشراء المتاح للـPC.",
+    genreEn: "Shooter · Survival",
+    releaseEn: "Release date: February 4, 2027",
+    descriptionEn: "The upcoming entry in the Metro series. Choose an edition to view the available PC price and purchase link."
   }
 ];
 
@@ -477,12 +679,14 @@ const xboxCardOffers = {
 };
 
 const productGrid = document.querySelector("#productGrid");
+const upcomingProductGrid = document.querySelector("#upcomingProductGrid");
+const upcomingPlaceholder = document.querySelector("#upcomingPlaceholder");
 const detailsOverlay = document.querySelector("#detailsOverlay");
 const gameDetails = document.querySelector("#gameDetails");
 const cartItems = [];
 
-function renderProducts(list) {
-  productGrid.innerHTML = list.map(product => `
+function renderProducts(list, targetGrid = productGrid) {
+  targetGrid.innerHTML = list.map(product => `
     <article class="product-card" data-product="${product.code}" tabindex="0" role="button" aria-label="${t("details")} ${product.name}">
       <div class="product-image" data-code="${product.code}" style="background-image:url('${product.image}');">
         <div class="product-platform-badges">${product.platform.split("·").map(platform => `<span>${platform.trim()}</span>`).join("")}</div>
@@ -498,10 +702,19 @@ function renderProducts(list) {
   `).join("");
 }
 
-renderProducts(products);
+function renderProductLists(list) {
+  const regularProducts = list.filter(product => !product.upcoming);
+  const upcomingProducts = list.filter(product => product.upcoming);
+  renderProducts(regularProducts, productGrid);
+  renderProducts(upcomingProducts, upcomingProductGrid);
+  upcomingPlaceholder.hidden = products.some(product => product.upcoming);
+}
+
+renderProductLists(products);
 
 function getStartingPrice(edition) {
-  return edition.variants.reduce((lowest, variant) => {
+  const availableVariants = edition.variants.filter(variant => variant.affiliateLink);
+  return availableVariants.reduce((lowest, variant) => {
     const price = Number(variant.price.replace(/[^0-9.]/g, ""));
     const lowestPrice = Number(lowest.price.replace(/[^0-9.]/g, ""));
     return price < lowestPrice ? variant : lowest;
@@ -509,6 +722,7 @@ function getStartingPrice(edition) {
 }
 
 function renderAffiliateOptions(product, edition) {
+  if (product.hidePurchaseAction) return "";
   const variants = edition ? edition.variants : product.variants;
   if (variants) {
     return variants.map(variant => `
@@ -926,7 +1140,7 @@ function getSearchItems() {
       name: t("xboxCards"),
       meta: t("giftCard"),
       keywords: "xbox gift cards بطاقة هدايا xbox",
-      image: "xbox-gift-card.webp"
+      image: "xbox-gift-card.png"
     }
   ];
 }
@@ -1021,7 +1235,7 @@ searchInput.addEventListener("input", () => {
   const query = searchInput.value.trim().toLowerCase();
   const normalizedQuery = normalizeSearchText(query);
   renderSearchResults(searchInput.value);
-  renderProducts(normalizedQuery
+  renderProductLists(normalizedQuery
     ? filterSearchItems(query).filter(item => item.type === "game").map(item => products.find(product => product.code === item.code)).filter(Boolean)
     : products
   );
@@ -1030,7 +1244,7 @@ searchInput.addEventListener("input", () => {
 clearSearch.addEventListener("click", () => {
   searchInput.value = "";
   renderSearchResults("");
-  renderProducts(products);
+  renderProductLists(products);
   searchInput.focus();
 });
 
@@ -1080,7 +1294,7 @@ document.addEventListener("keydown", event => {
   if (event.key === "Escape" && searchPanel.classList.contains("open")) {
     closeSearchPanel();
     searchInput.value = "";
-    renderProducts(products);
+    renderProductLists(products);
   }
 });
 
@@ -1208,13 +1422,16 @@ document.querySelector("#cartItems").addEventListener("click", event => {
   updateCart();
 });
 
-productGrid.addEventListener("keydown", event => {
+function handleProductGridKeydown(event) {
   const card = event.target.closest(".product-card");
   if (card && (event.key === "Enter" || event.key === " ")) {
     event.preventDefault();
     openGameDetails(card.dataset.product);
   }
-});
+}
+
+productGrid.addEventListener("keydown", handleProductGridKeydown);
+upcomingProductGrid.addEventListener("keydown", handleProductGridKeydown);
 
 let sectionScrollFrame = 0;
 let previousScrollBehavior = "";
@@ -1280,7 +1497,7 @@ function smoothWheelScroll(event) {
 }
 
 document.addEventListener("click", event => {
-  const link = event.target.closest('a[href="#"], a[href="#games"], a[href="#subscriptions"], a[href="#cards"]');
+  const link = event.target.closest('a[href="#"], a[href="#games"], a[href="#upcoming"], a[href="#subscriptions"], a[href="#cards"]');
   if (!link || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
 
   const target = link.hash === "#" ? document.documentElement : document.querySelector(link.hash);
@@ -1364,7 +1581,7 @@ function applyLanguage() {
   const query = searchInput.value.trim().toLowerCase();
   const normalizedQuery = normalizeSearchText(query);
   renderSearchResults(searchInput.value);
-  renderProducts(normalizedQuery
+  renderProductLists(normalizedQuery
     ? filterSearchItems(query).filter(item => item.type === "game").map(item => products.find(product => product.code === item.code)).filter(Boolean)
     : products
   );
