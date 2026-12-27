@@ -16,6 +16,13 @@ const translations = {
     heroDescription: "تصفح الألعاب وأقرأ تفاصيلها، ثم انتقل إلى المتجر الرسمي عبر رابطنا التابع بأمان.",
     browseGames: "تصفح الألعاب",
     digitalGames: "ألعاب رقمية",
+    featuredGames: "ألعاب مميزة",
+    featuredListLabel: "اختر لعبة مميزة",
+    featuredSave: "اكتشف اللعبة",
+    featuredPauseAuto: "إيقاف التبديل التلقائي",
+    featuredResumeAuto: "استئناف التبديل التلقائي",
+    featuredPrevious: "اللعبة السابقة",
+    featuredNext: "اللعبة التالية",
     gamesKicker: "اختياراتنا لك",
     subscriptionsKicker: "الخدمات الرقمية",
     cardsKicker: "بطاقات رقمية",
@@ -83,6 +90,13 @@ const translations = {
     heroDescription: "Explore games, read the details, then visit the store through our affiliate link.",
     browseGames: "Browse games",
     digitalGames: "Digital games",
+    featuredGames: "Featured games",
+    featuredListLabel: "Choose a featured game",
+    featuredSave: "Discover this game",
+    featuredPauseAuto: "Pause automatic rotation",
+    featuredResumeAuto: "Resume automatic rotation",
+    featuredPrevious: "Previous game",
+    featuredNext: "Next game",
     gamesKicker: "Selected for you",
     subscriptionsKicker: "Digital services",
     cardsKicker: "Digital gift cards",
@@ -683,6 +697,8 @@ const upcomingProductGrid = document.querySelector("#upcomingProductGrid");
 const upcomingPlaceholder = document.querySelector("#upcomingPlaceholder");
 const detailsOverlay = document.querySelector("#detailsOverlay");
 const gameDetails = document.querySelector("#gameDetails");
+const featuredShowcase = document.querySelector("#featuredShowcase");
+const featuredList = document.querySelector("#featuredList");
 const cartItems = [];
 
 function renderProducts(list, targetGrid = productGrid) {
@@ -711,6 +727,98 @@ function renderProductLists(list) {
 }
 
 renderProductLists(products);
+
+const featuredProducts = ["FC27", "GTA6", "GOW", "CODMW4", "REQUIEM", "MAFIAOLDCOUNTRY", "BATTLEFIELD6"]
+  .map(code => products.find(product => product.code === code))
+  .filter(Boolean);
+let activeFeaturedIndex = 0;
+const FEATURED_AUTOPLAY_DELAY = 10000;
+let featuredAutoplayEnabled = true;
+let featuredAutoplayTimer;
+
+function renderFeaturedGames(isAutomaticChange = false) {
+  const activeProduct = featuredProducts[activeFeaturedIndex];
+  if (!activeProduct) return;
+
+  featuredShowcase.classList.toggle(
+    "autoplay-paused",
+    !featuredAutoplayEnabled || document.hidden || detailsOverlay.classList.contains("open")
+  );
+  featuredShowcase.setAttribute("aria-live", isAutomaticChange ? "off" : "polite");
+  featuredShowcase.style.backgroundImage = "linear-gradient(135deg, #171923, #090b12)";
+  featuredShowcase.innerHTML = `
+    <img class="featured-poster" src="${activeProduct.image}" alt="${activeProduct.name}">
+    <div class="featured-progress" aria-hidden="true"><span class="featured-progress-fill"></span></div>
+    <div class="featured-copy">
+      <span class="featured-platform">${activeProduct.platform}</span>
+      <h2>${activeProduct.name}</h2>
+      <p>${currentLanguage === "ar" ? activeProduct.genre : activeProduct.genreEn || activeProduct.genre}</p>
+      <button class="featured-action" type="button" data-featured-details="${activeProduct.code}">${t("featuredSave")}</button>
+    </div>
+  `;
+  featuredList.setAttribute("aria-label", t("featuredListLabel"));
+  featuredList.innerHTML = featuredProducts.map((product, index) => `
+    <button class="featured-item${index === activeFeaturedIndex ? " active" : ""}" type="button" data-featured-index="${index}" aria-pressed="${index === activeFeaturedIndex}">
+      <img src="${product.image}" alt="">
+      <span>${product.name}</span>
+    </button>
+  `).join("") + `
+    <div class="featured-controls">
+      <button type="button" data-featured-autoplay aria-label="${t(featuredAutoplayEnabled ? "featuredPauseAuto" : "featuredResumeAuto")}" aria-pressed="${featuredAutoplayEnabled}">${featuredAutoplayEnabled ? "Ⅱ" : "▶"}</button>
+      <button type="button" data-featured-step="-1" aria-label="${t("featuredPrevious")}">‹</button>
+      <button type="button" data-featured-step="1" aria-label="${t("featuredNext")}">›</button>
+    </div>
+  `;
+}
+
+function scheduleFeaturedAutoplay() {
+  window.clearTimeout(featuredAutoplayTimer);
+  featuredAutoplayTimer = undefined;
+  const isPaused = !featuredAutoplayEnabled || document.hidden || detailsOverlay.classList.contains("open");
+  featuredShowcase.classList.toggle("autoplay-paused", isPaused);
+  if (isPaused) return;
+
+  featuredAutoplayTimer = window.setTimeout(() => {
+    activeFeaturedIndex = (activeFeaturedIndex + 1) % featuredProducts.length;
+    renderFeaturedGames(true);
+    scheduleFeaturedAutoplay();
+  }, FEATURED_AUTOPLAY_DELAY);
+}
+
+featuredShowcase.addEventListener("click", event => {
+  const button = event.target.closest("[data-featured-details]");
+  if (button) {
+    openGameDetails(button.dataset.featuredDetails);
+    scheduleFeaturedAutoplay();
+  }
+});
+
+featuredList.addEventListener("click", event => {
+  const item = event.target.closest("[data-featured-index]");
+  const step = event.target.closest("[data-featured-step]");
+  const autoplayToggle = event.target.closest("[data-featured-autoplay]");
+  if (autoplayToggle) {
+    featuredAutoplayEnabled = !featuredAutoplayEnabled;
+    autoplayToggle.setAttribute("aria-label", t(featuredAutoplayEnabled ? "featuredPauseAuto" : "featuredResumeAuto"));
+    autoplayToggle.setAttribute("aria-pressed", String(featuredAutoplayEnabled));
+    autoplayToggle.textContent = featuredAutoplayEnabled ? "Ⅱ" : "▶";
+    scheduleFeaturedAutoplay();
+    return;
+  }
+  if (item) activeFeaturedIndex = Number(item.dataset.featuredIndex);
+  else if (step) activeFeaturedIndex = (activeFeaturedIndex + Number(step.dataset.featuredStep) + featuredProducts.length) % featuredProducts.length;
+  else return;
+  renderFeaturedGames();
+  scheduleFeaturedAutoplay();
+});
+
+document.addEventListener("visibilitychange", () => {
+  if (!document.hidden) renderFeaturedGames();
+  scheduleFeaturedAutoplay();
+});
+
+renderFeaturedGames();
+scheduleFeaturedAutoplay();
 
 function getStartingPrice(edition) {
   const availableVariants = edition.variants.filter(variant => variant.affiliateLink);
@@ -1361,6 +1469,7 @@ function closeGameDetails() {
   detailsOverlay.classList.remove("open");
   detailsOverlay.setAttribute("aria-hidden", "true");
   document.body.style.overflow = "";
+  scheduleFeaturedAutoplay();
 }
 
 document.addEventListener("click", event => {
@@ -1577,6 +1686,7 @@ function applyLanguage() {
   const languageToggle = document.querySelector("#languageToggle");
   languageToggle.textContent = t("languageButton");
   languageToggle.setAttribute("aria-label", t("switchLanguage"));
+  renderFeaturedGames();
 
   const query = searchInput.value.trim().toLowerCase();
   const normalizedQuery = normalizeSearchText(query);
