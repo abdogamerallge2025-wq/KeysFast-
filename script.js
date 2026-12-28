@@ -166,6 +166,7 @@ const products = [
     price: "$45.78",
     code: "GOW",
     image: "gears-of-war-e-day.jpg",
+    featuredImage: "featured-gears-of-war-e-day.jpg",
     genre: "Action · Third-Person Shooter",
     release: "Standard وPremium Edition",
     affiliateLink: "",
@@ -195,6 +196,7 @@ const products = [
     price: "$65.77",
     code: "GTA6",
     image: "grand-theft-auto-6.jpg",
+    featuredImage: "featured-grand-theft-auto-6.jpg",
     genre: "Action · Open World",
     release: "Standard وUltimate Edition",
     affiliateLink: "",
@@ -225,6 +227,7 @@ const products = [
     price: "$25.39",
     code: "FC27",
     image: "ea-sports-fc-27.jpg",
+    featuredImage: "featured-ea-sports-fc-27.jpg",
     genre: "رياضة · كرة قدم",
     release: "Standard وUltimate Edition",
     affiliateLink: "",
@@ -257,6 +260,7 @@ const products = [
     price: "$54.78",
     code: "CODMW4",
     image: "call-of-duty-modern-warfare-4.jpg",
+    featuredImage: "featured-call-of-duty-modern-warfare-4.jpg",
     genre: "تصويب · أكشن",
     release: "Standard وUltimate Edition",
     affiliateLink: "",
@@ -318,6 +322,8 @@ const products = [
     price: "$41.61",
     code: "REQUIEM",
     image: "resident-evil-requiem.jpg",
+    featuredImage: "featured-resident-evil-requiem.jpg?v=4",
+    featuredPosition: "center center",
     genre: "رعب وبقاء · أكشن",
     release: "Standard وDeluxe Edition",
     affiliateLink: "",
@@ -348,6 +354,7 @@ const products = [
     price: "$14.82",
     code: "MAFIAOLDCOUNTRY",
     image: "mafia-the-old-country.jpg",
+    featuredImage: "featured-mafia-the-old-country.jpg",
     genre: "أكشن · مغامرة",
     release: "Standard وDefinitive Edition",
     affiliateLink: "",
@@ -378,6 +385,8 @@ const products = [
     price: "$26.29",
     code: "BATTLEFIELD6",
     image: "battlefield-6.jpg",
+    featuredImage: "featured-battlefield-6.jpg?v=4",
+    featuredPosition: "center center",
     genre: "تصويب · أكشن",
     release: "Standard وYear 1 Edition",
     affiliateLink: "",
@@ -466,6 +475,36 @@ const products = [
     genreEn: "Racing · Open world",
     releaseEn: "Standard, Deluxe and Premium editions",
     descriptionEn: "An open-world racing game available for PC and Xbox Series X|S. Choose an edition and platform to view the price and purchase link."
+  },
+  {
+    name: "CONTROL Resonant",
+    platform: "PC · Xbox Series X|S",
+    price: "$45.42",
+    code: "CONTROLRESONANT",
+    image: "control-resonant.jpg",
+    genre: "أكشن · مغامرة وتقمص أدوار",
+    release: "Standard وDeluxe Edition",
+    affiliateLink: "",
+    editions: [
+      {
+        name: "Standard Edition",
+        variants: [
+          { name: "PC", price: "$45.42", affiliateLink: "https://www.g2a.com/n/551" },
+          { name: "Xbox Series X|S", price: "$55.51", affiliateLink: "https://www.g2a.com/n/552" }
+        ]
+      },
+      {
+        name: "Deluxe Edition",
+        variants: [
+          { name: "PC", price: "$50.96", affiliateLink: "https://www.g2a.com/n/553" },
+          { name: "Xbox Series X|S", price: "$60.13", affiliateLink: "https://www.g2a.com/n/554" }
+        ]
+      }
+    ],
+    description: "الجزء الجديد من عالم CONTROL من تطوير Remedy Entertainment، بتجربة أكشن ومغامرة وتقمص أدوار مشوّقة. اختر نسخة Standard أو Deluxe والمنصة المناسبة؛ عروض PS5 غير متوفرة حاليًا للنسختين.",
+    genreEn: "Action · Adventure · RPG",
+    releaseEn: "Standard and Deluxe editions",
+    descriptionEn: "The next chapter in the CONTROL universe by Remedy Entertainment, blending action-adventure and RPG gameplay. Choose an edition and platform. PS5 offers are currently unavailable."
   },
   {
     name: "FORZA HORIZON 6",
@@ -744,11 +783,20 @@ function renderFeaturedGames(isAutomaticChange = false) {
     "autoplay-paused",
     !featuredAutoplayEnabled || document.hidden || detailsOverlay.classList.contains("open")
   );
+  const hasBanner = Boolean(activeProduct.featuredImage);
+  featuredShowcase.classList.toggle("has-banner", hasBanner);
+  featuredShowcase.classList.toggle("has-ambient-fallback", !hasBanner);
   featuredShowcase.setAttribute("aria-live", isAutomaticChange ? "off" : "polite");
   featuredShowcase.style.backgroundImage = "linear-gradient(135deg, #171923, #090b12)";
   featuredShowcase.innerHTML = `
-    <img class="featured-poster" src="${activeProduct.image}" alt="${activeProduct.name}">
-    <div class="featured-progress" aria-hidden="true"><span class="featured-progress-fill"></span></div>
+    ${hasBanner
+      ? `<picture class="featured-media">
+          <source media="(max-width: 600px)" srcset="${activeProduct.image}">
+          <img class="featured-poster featured-banner" src="${activeProduct.featuredImage}" alt="${activeProduct.name}"${activeProduct.featuredPosition ? ` style="object-position:${activeProduct.featuredPosition};"` : ""}>
+        </picture>`
+      : `<img class="featured-backdrop" src="${activeProduct.image}" alt="" aria-hidden="true">
+         <img class="featured-poster featured-poster-blended" src="${activeProduct.image}" alt="${activeProduct.name}">`
+    }
     <div class="featured-copy">
       <span class="featured-platform">${activeProduct.platform}</span>
       <h2>${activeProduct.name}</h2>
@@ -764,7 +812,6 @@ function renderFeaturedGames(isAutomaticChange = false) {
     </button>
   `).join("") + `
     <div class="featured-controls">
-      <button type="button" data-featured-autoplay aria-label="${t(featuredAutoplayEnabled ? "featuredPauseAuto" : "featuredResumeAuto")}" aria-pressed="${featuredAutoplayEnabled}">${featuredAutoplayEnabled ? "Ⅱ" : "▶"}</button>
       <button type="button" data-featured-step="-1" aria-label="${t("featuredPrevious")}">‹</button>
       <button type="button" data-featured-step="1" aria-label="${t("featuredNext")}">›</button>
     </div>
@@ -821,7 +868,16 @@ renderFeaturedGames();
 scheduleFeaturedAutoplay();
 
 function getStartingPrice(edition) {
-  const availableVariants = edition.variants.filter(variant => variant.affiliateLink);
+  const availableVariants = edition.variants.filter(variant => variant.affiliateLink && variant.price);
+  if (!availableVariants.length) {
+    const pricedVariants = edition.variants.filter(variant => variant.price && /[0-9]/.test(variant.price));
+    if (!pricedVariants.length) return currentLanguage === "ar" ? "قريبًا" : "Soon";
+    return pricedVariants.reduce((lowest, variant) => {
+      const price = Number(variant.price.replace(/[^0-9.]/g, ""));
+      const lowestPrice = Number(lowest.price.replace(/[^0-9.]/g, ""));
+      return price < lowestPrice ? variant : lowest;
+    }).price;
+  }
   return availableVariants.reduce((lowest, variant) => {
     const price = Number(variant.price.replace(/[^0-9.]/g, ""));
     const lowestPrice = Number(lowest.price.replace(/[^0-9.]/g, ""));
@@ -833,12 +889,18 @@ function renderAffiliateOptions(product, edition) {
   if (product.hidePurchaseAction) return "";
   const variants = edition ? edition.variants : product.variants;
   if (variants) {
-    return variants.map(variant => `
+    return variants.map(variant => variant.affiliateLink ? `
       <a class="affiliate-btn variant-btn" href="${variant.affiliateLink}" target="_blank" rel="noopener sponsored">
         <span>${variant.name}</span>
         <strong>${variant.price}</strong>
         <span>${t("buy")} ↗</span>
       </a>
+    ` : `
+      <button class="affiliate-btn variant-btn is-pending" type="button" disabled>
+        <span>${variant.name}</span>
+        <strong>${variant.price || (currentLanguage === "ar" ? "قريبًا" : "Soon")}</strong>
+        <span>${t("unavailable")}</span>
+      </button>
     `).join("");
   }
   if (product.affiliateLink) {
@@ -1429,7 +1491,7 @@ function openGameDetails(code) {
           ${product.editions.map((edition, index) => `
             <button class="edition-option ${index === 0 ? "active" : ""}" type="button" data-edition-index="${index}" aria-pressed="${index === 0}">
               <span>${edition.name}</span>
-              <strong>${currentLanguage === "en" ? `${t("startsAt")} ` : "من "}${getStartingPrice(edition)}</strong>
+              <strong>${(() => { const p = getStartingPrice(edition); return /[0-9]/.test(p) ? `${currentLanguage === "en" ? `${t("startsAt")} ` : "من "}${p}` : p; })()}</strong>
             </button>
           `).join("")}
         </div>
