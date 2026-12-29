@@ -1767,3 +1767,92 @@ document.querySelector("#languageToggle").addEventListener("click", () => {
 });
 
 applyLanguage();
+
+(() => {
+  const SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQRejbDRwi1wN7TxX1Y5EEeDaK5ljWXBcKASpIXtFpJ_xIq55iXX8CA1pgeueHlg-jGfp5Eyo06pfC_/pubhtml?gid=0&single=true";
+
+  function parseCsvRows(csvText) {
+    const lines = csvText.trim().split(/\r?\n/);
+    if (lines.length < 2) return [];
+    const splitLine = (line) =>
+      (line.match(/(".*?"|[^",]+)(?=\s*,|\s*$)/g) || []).map((v) =>
+        v.trim().replace(/^"|"$/g, "")
+      );
+    const headers = splitLine(lines[0]).map((h) => h.trim().toLowerCase());
+    return lines.slice(1).map((line) => {
+      const cols = splitLine(line);
+      const row = {};
+      headers.forEach((h, i) => {
+        row[h] = cols[i] || "";
+      });
+      return row;
+    });
+  }
+
+  function applySheetRows(rows) {
+    if (!Array.isArray(rows) || !rows.length || !Array.isArray(window.products)) return;
+    const norm = (s) => (s || "").toString().trim().toLowerCase();
+
+    window.products.forEach((product) => {
+      const pName = norm(product.name || product.title || "");
+      const matches = rows.filter((r) => norm(r.name) === pName);
+      if (!matches.length) return;
+
+      const prices = matches
+        .map((r) => parseFloat((r.price || "").replace(/[^0-9.]/g, "")))
+        .filter((n) => !Number.isNaN(n));
+      if (prices.length) {
+        const minPrice = Math.min(...prices);
+        product.price = minPrice;
+        product.startingPrice = minPrice;
+      }
+
+      if (Array.isArray(product.editions)) {
+        product.editions.forEach((ed) => {
+          const edName = norm(ed.name || ed.edition || "");
+          const hit = matches.find((r) => !edName || norm(r.edition) === edName);
+          if (!hit) return;
+          const val = parseFloat((hit.price || "").replace(/[^0-9.]/g, ""));
+          if (!Number.isNaN(val)) ed.price = val;
+          const cleanUrl = (hit.affiliate_url || "").trim();
+          if (/^https?:\/\//i.test(cleanUrl)) {
+            ed.affiliateUrl = cleanUrl;
+            ed.url = cleanUrl;
+          }
+        });
+      }
+
+      const firstUrl = matches
+        .map((r) => (r.affiliate_url || "").trim())
+        .find((u) => /^https?:\/\//i.test(u));
+      if (firstUrl) product.affiliateUrl = firstUrl;
+    });
+
+    if (typeof renderFeaturedGames === "function") renderFeaturedGames();
+    if (typeof renderProductLists === "function") {
+      const q =
+        typeof searchInput !== "undefined" && searchInput?.value
+          ? searchInput.value.trim().toLowerCase()
+          : "";
+      const nq = typeof normalizeSearchText === "function" ? normalizeSearchText(q) : q;
+      renderProductLists(nq);
+    }
+    if (typeof updateCart === "function") updateCart();
+    if (typeof activeDetailsRenderer === "function" && activeDetailsRenderer) {
+      activeDetailsRenderer();
+    }
+  }
+
+  async function syncSheetPrices() {
+    try {
+      const sep = SHEET_CSV_URL.includes("?") ? "&" : "?";
+      const res = await fetch(`${SHEET_CSV_URL}${sep}t=${Date.now()}`, { cache: "no-store" });
+      if (!res.ok) return;
+      const rows = parseCsvRows(await res.text());
+      window.__KEYSFAST_SHEET__ = rows;
+      applySheetRows(rows);
+    } catch (_) {}
+  }
+
+  syncSheetPrices();
+})();
