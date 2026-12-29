@@ -193,7 +193,7 @@ const products = [
   {
     name: "Grand Theft Auto VI",
     platform: "PS5 · Xbox Series X|S",
-    price: "$65.77",
+    price: "$67.43",
     code: "GTA6",
     image: "grand-theft-auto-6.jpg",
     featuredImage: "featured-grand-theft-auto-6.jpg",
@@ -204,15 +204,15 @@ const products = [
       {
         name: "Standard Edition",
         variants: [
-          { name: "PlayStation 5", price: "$69.33", affiliateLink: "https://www.g2a.com/n/abdo" },
-          { name: "Xbox Series X|S", price: "$65.77", affiliateLink: "https://www.g2a.com/n/abido" }
+          { name: "PlayStation 5", price: "$70.52", affiliateLink: "https://www.g2a.com/n/abdo" },
+          { name: "Xbox Series X|S", price: "$67.43", affiliateLink: "https://www.g2a.com/n/abido" }
         ]
       },
       {
         name: "Ultimate Edition",
         variants: [
           { name: "PlayStation 5", price: "$188.82", affiliateLink: "https://www.g2a.com/n/div" },
-          { name: "Xbox Series X|S", price: "$82.37", affiliateLink: "https://www.g2a.com/n/rav" }
+          { name: "Xbox Series X|S", price: "$83.44", affiliateLink: "https://www.g2a.com/n/rav" }
         ]
       }
     ],
@@ -235,17 +235,17 @@ const products = [
       {
         name: "Standard Edition",
         variants: [
-          { name: "PC", price: "$25.39", affiliateLink: "https://www.g2a.com/n/yacine" },
-          { name: "Xbox", price: "$33.03", affiliateLink: "https://www.g2a.com/n/fdj" },
-          { name: "PS5", price: "$30.94", affiliateLink: "https://www.g2a.com/n/mim" }
+          { name: "PC", price: "$23.45", affiliateLink: "https://www.g2a.com/n/yacine" },
+          { name: "Xbox", price: "$92.94", affiliateLink: "https://www.g2a.com/n/fdj" },
+          { name: "PS5", price: "$36.88", affiliateLink: "https://www.g2a.com/n/mim" }
         ]
       },
       {
         name: "Ultimate Edition",
         variants: [
-          { name: "PC", price: "$36.92", affiliateLink: "https://www.g2a.com/n/das" },
-          { name: "Xbox", price: "$38.84", affiliateLink: "https://www.g2a.com/n/dad" },
-          { name: "PS5", price: "$89.91", affiliateLink: "https://www.g2a.com/n/dev" }
+          { name: "PC", price: "$37.69", affiliateLink: "https://www.g2a.com/n/das" },
+          { name: "Xbox", price: "$42.81", affiliateLink: "https://www.g2a.com/n/dad" },
+          { name: "PS5", price: "$91.68", affiliateLink: "https://www.g2a.com/n/dev" }
         ]
       }
     ],
