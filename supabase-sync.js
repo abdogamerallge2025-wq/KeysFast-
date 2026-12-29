@@ -1,6 +1,6 @@
 (() => {
   const SUPABASE_URL = "https://raxhgcawnjixlwjdheaz.supabase.co";
-  const SUPABASE_KEY = "sb_publishable_R9yxTnHT42K8Rhn5QdiTPtu_ohp0Fu9I";
+  const SUPABASE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InJheGhnY2F3bmppeGx3amRoZWF6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTg1NDQ3OTAsImV4cCI6MjExNDEyMDc5MH0.XGDRMxu2NpYkWjs6_Ihq_VhANB8p0U3D55EyKuyo5YM";
 
   const norm = (v) => (v || "").toString().trim().toLowerCase();
 
