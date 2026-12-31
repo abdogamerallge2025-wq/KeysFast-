@@ -181,7 +181,7 @@ const products = [
       {
         name: "Premium Edition",
         variants: [
-          { name: "Xbox", price: "$77.21", affiliateLink: "https://www.g2a.com/n/ran" }
+          { name: "Xbox", price: "$99.99", affiliateLink: "https://www.g2a.com/n/ran" }
         ]
       }
     ],
@@ -193,7 +193,7 @@ const products = [
   {
     name: "Grand Theft Auto VI",
     platform: "PS5 · Xbox Series X|S",
-    price: "$67.43",
+    price: "",
     code: "GTA6",
     image: "grand-theft-auto-6.jpg",
     featuredImage: "featured-grand-theft-auto-6.jpg",
@@ -204,15 +204,15 @@ const products = [
       {
         name: "Standard Edition",
         variants: [
-          { name: "PlayStation 5", price: "$70.52", affiliateLink: "https://www.g2a.com/n/abdo" },
-          { name: "Xbox Series X|S", price: "$67.43", affiliateLink: "https://www.g2a.com/n/abido" }
+          { name: "PlayStation 5", price: "$79.99", affiliateLink: "https://www.g2a.com/n/abdo" },
+          { name: "Xbox Series X|S", price: "$79.99", affiliateLink: "https://www.g2a.com/n/abido" }
         ]
       },
       {
         name: "Ultimate Edition",
         variants: [
-          { name: "PlayStation 5", price: "$188.82", affiliateLink: "https://www.g2a.com/n/div" },
-          { name: "Xbox Series X|S", price: "$83.44", affiliateLink: "https://www.g2a.com/n/rav" }
+          { name: "PlayStation 5", price: "$99.99", affiliateLink: "https://www.g2a.com/n/div" },
+          { name: "Xbox Series X|S", price: "$99.99", affiliateLink: "https://www.g2a.com/n/rav" }
         ]
       }
     ],
@@ -224,7 +224,7 @@ const products = [
   {
     name: "EA SPORTS FC 27",
     platform: "PC · Xbox · PS5",
-    price: "$25.39",
+    price: "",
     code: "FC27",
     image: "ea-sports-fc-27.jpg",
     featuredImage: "featured-ea-sports-fc-27.jpg",
@@ -235,17 +235,17 @@ const products = [
       {
         name: "Standard Edition",
         variants: [
-          { name: "PC", price: "$23.45", affiliateLink: "https://www.g2a.com/n/yacine" },
-          { name: "Xbox", price: "$92.94", affiliateLink: "https://www.g2a.com/n/fdj" },
-          { name: "PS5", price: "$36.88", affiliateLink: "https://www.g2a.com/n/mim" }
+          { name: "PC", price: "$69.99", affiliateLink: "https://www.g2a.com/n/yacine" },
+          { name: "Xbox", price: "$69.99", affiliateLink: "https://www.g2a.com/n/fdj" },
+          { name: "PS5", price: "$69.99", affiliateLink: "https://www.g2a.com/n/mim" }
         ]
       },
       {
         name: "Ultimate Edition",
         variants: [
-          { name: "PC", price: "$37.69", affiliateLink: "https://www.g2a.com/n/das" },
-          { name: "Xbox", price: "$42.81", affiliateLink: "https://www.g2a.com/n/dad" },
-          { name: "PS5", price: "$91.68", affiliateLink: "https://www.g2a.com/n/dev" }
+          { name: "PC", price: "$99.99", affiliateLink: "https://www.g2a.com/n/das" },
+          { name: "Xbox", price: "$99.99", affiliateLink: "https://www.g2a.com/n/dad" },
+          { name: "PS5", price: "$99.99", affiliateLink: "https://www.g2a.com/n/dev" }
         ]
       }
     ],
@@ -257,7 +257,7 @@ const products = [
   {
     name: "Call of Duty: Modern Warfare 4",
     platform: "PC · Xbox · PS5",
-    price: "$54.78",
+    price: "",
     code: "CODMW4",
     image: "call-of-duty-modern-warfare-4.jpg",
     featuredImage: "featured-call-of-duty-modern-warfare-4.jpg",
@@ -268,16 +268,16 @@ const products = [
       {
         name: "Standard Edition",
         variants: [
-          { name: "PC", price: "$54.78", affiliateLink: "https://www.g2a.com/n/rin" },
-          { name: "Xbox", price: "$54.78", affiliateLink: "https://www.g2a.com/n/ron" }
+          { name: "PC", price: "$69.99", affiliateLink: "https://www.g2a.com/n/rin" },
+          { name: "Xbox", price: "$69.99", affiliateLink: "https://www.g2a.com/n/ron" }
         ]
       },
       {
         name: "Ultimate Edition",
         variants: [
-          { name: "PC", price: "$91.81", affiliateLink: "https://www.g2a.com/n/run" },
-          { name: "Xbox", price: "$91.81", affiliateLink: "https://www.g2a.com/n/dose" },
-          { name: "PS5", price: "$106.74", affiliateLink: "https://www.g2a.com/n/this" }
+          { name: "PC", price: "$99.99", affiliateLink: "https://www.g2a.com/n/run" },
+          { name: "Xbox", price: "$99.99", affiliateLink: "https://www.g2a.com/n/dose" },
+          { name: "PS5", price: "$99.99", affiliateLink: "https://www.g2a.com/n/this" }
         ]
       }
     ],
@@ -289,7 +289,7 @@ const products = [
   {
     name: "007 First Light",
     platform: "PC · Xbox",
-    price: "$43.91",
+    price: "",
     code: "007FL",
     image: "007-first-light.png",
     genre: "تجسس · مغامرة وأكشن",
@@ -299,15 +299,15 @@ const products = [
       {
         name: "Standard Edition",
         variants: [
-          { name: "PC", price: "$43.91", affiliateLink: "https://www.g2a.com/n/rdr" },
-          { name: "Xbox", price: "$61.47", affiliateLink: "https://www.g2a.com/n/fdr" }
+          { name: "PC", price: "$69.99", affiliateLink: "https://www.g2a.com/n/rdr" },
+          { name: "Xbox", price: "$69.99", affiliateLink: "https://www.g2a.com/n/fdr" }
         ]
       },
       {
         name: "Deluxe Edition",
         variants: [
-          { name: "PC", price: "$53.73", affiliateLink: "https://www.g2a.com/n/mnt" },
-          { name: "Xbox", price: "$65.85", affiliateLink: "https://www.g2a.com/n/res" }
+          { name: "PC", price: "$79.99", affiliateLink: "https://www.g2a.com/n/mnt" },
+          { name: "Xbox", price: "$79.99", affiliateLink: "https://www.g2a.com/n/res" }
         ]
       }
     ],
@@ -319,7 +319,7 @@ const products = [
   {
     name: "Resident Evil Requiem",
     platform: "PC · Xbox Series X|S",
-    price: "$41.61",
+    price: "",
     code: "REQUIEM",
     image: "resident-evil-requiem.jpg",
     featuredImage: "featured-resident-evil-requiem.jpg?v=4",
@@ -331,15 +331,15 @@ const products = [
       {
         name: "Standard Edition",
         variants: [
-          { name: "PC", price: "$41.61", affiliateLink: "https://www.g2a.com/n/505" },
-          { name: "Xbox Series X|S", price: "$63.66", affiliateLink: "https://www.g2a.com/n/506" }
+          { name: "PC", price: "$69.99", affiliateLink: "https://www.g2a.com/n/505" },
+          { name: "Xbox Series X|S", price: "$69.99", affiliateLink: "https://www.g2a.com/n/506" }
         ]
       },
       {
         name: "Deluxe Edition",
         variants: [
-          { name: "PC", price: "$53.42", affiliateLink: "https://www.g2a.com/n/507" },
-          { name: "Xbox Series X|S", price: "$74.83", affiliateLink: "https://www.g2a.com/n/508" }
+          { name: "PC", price: "$69.99", affiliateLink: "https://www.g2a.com/n/507" },
+          { name: "Xbox Series X|S", price: "$69.99", affiliateLink: "https://www.g2a.com/n/508" }
         ]
       }
     ],
@@ -351,7 +351,7 @@ const products = [
   {
     name: "Mafia: The Old Country",
     platform: "PC · Xbox Series X|S",
-    price: "$14.82",
+    price: "",
     code: "MAFIAOLDCOUNTRY",
     image: "mafia-the-old-country.jpg",
     featuredImage: "featured-mafia-the-old-country.jpg",
@@ -362,15 +362,15 @@ const products = [
       {
         name: "Standard Edition",
         variants: [
-          { name: "PC", price: "$14.82", affiliateLink: "https://www.g2a.com/n/538" },
-          { name: "Xbox Series X|S", price: "$32.95", affiliateLink: "https://www.g2a.com/n/539" }
+          { name: "PC", price: "$49.99", affiliateLink: "https://www.g2a.com/n/538" },
+          { name: "Xbox Series X|S", price: "$49.99", affiliateLink: "https://www.g2a.com/n/539" }
         ]
       },
       {
         name: "Definitive Edition",
         variants: [
-          { name: "PC", price: "$44.14", affiliateLink: "https://www.g2a.com/n/540" },
-          { name: "Xbox Series X|S", price: "$62.64", affiliateLink: "https://www.g2a.com/n/541" }
+          { name: "PC", price: "$64.99", affiliateLink: "https://www.g2a.com/n/540" },
+          { name: "Xbox Series X|S", price: "$64.99", affiliateLink: "https://www.g2a.com/n/541" }
         ]
       }
     ],
@@ -382,7 +382,7 @@ const products = [
   {
     name: "Battlefield 6",
     platform: "PC · Xbox Series X|S",
-    price: "$26.29",
+    price: "",
     code: "BATTLEFIELD6",
     image: "battlefield-6.jpg",
     featuredImage: "featured-battlefield-6.jpg?v=4",
@@ -394,15 +394,15 @@ const products = [
       {
         name: "Standard Edition",
         variants: [
-          { name: "PC", price: "$27.58", affiliateLink: "https://www.g2a.com/n/534" },
-          { name: "Xbox Series X|S", price: "$26.29", affiliateLink: "https://www.g2a.com/n/535" }
+          { name: "PC", price: "$69.99", affiliateLink: "https://www.g2a.com/n/534" },
+          { name: "Xbox Series X|S", price: "$69.99", affiliateLink: "https://www.g2a.com/n/535" }
         ]
       },
       {
         name: "Year 1 Edition",
         variants: [
-          { name: "PC", price: "$78.61", affiliateLink: "https://www.g2a.com/n/536" },
-          { name: "Xbox Series X|S", price: "$67.38", affiliateLink: "https://www.g2a.com/n/537" }
+          { name: "PC", price: "$99.99", affiliateLink: "https://www.g2a.com/n/536" },
+          { name: "Xbox Series X|S", price: "$99.99", affiliateLink: "https://www.g2a.com/n/537" }
         ]
       }
     ],
@@ -414,7 +414,7 @@ const products = [
   {
     name: "Phantom Blade Zero",
     platform: "PC · PS5",
-    price: "$69.03",
+    price: "",
     code: "PHANTOMBLADE",
     image: "phantom-blade-zero.jpg",
     genre: "أكشن · مغامرة",
@@ -424,13 +424,13 @@ const products = [
       {
         name: "Standard Edition",
         variants: [
-          { name: "PC", price: "$69.03", affiliateLink: "https://www.g2a.com/n/532" }
+          { name: "PC", price: "$59.99", affiliateLink: "https://www.g2a.com/n/532" }
         ]
       },
       {
         name: "Deluxe Edition",
         variants: [
-          { name: "PC", price: "$73.81", affiliateLink: "https://www.g2a.com/n/533" }
+          { name: "PC", price: "$69.99", affiliateLink: "https://www.g2a.com/n/533" }
         ]
       }
     ],
@@ -442,7 +442,7 @@ const products = [
   {
     name: "FORZA HORIZON 6",
     platform: "PC · Xbox Series X|S",
-    price: "$58.44",
+    price: "",
     code: "FORZAHORIZON6",
     image: "forza-horizon-6.jpg",
     genre: "سباق · عالم مفتوح",
@@ -452,22 +452,22 @@ const products = [
       {
         name: "Standard Edition",
         variants: [
-          { name: "PC", price: "$58.44", affiliateLink: "https://www.g2a.com/n/548" },
-          { name: "Xbox Series X|S", price: "$58.44", affiliateLink: "https://www.g2a.com/n/548" }
+          { name: "PC", price: "$69.99", affiliateLink: "https://www.g2a.com/n/548" },
+          { name: "Xbox Series X|S", price: "$69.99", affiliateLink: "https://www.g2a.com/n/548" }
         ]
       },
       {
         name: "Deluxe Edition",
         variants: [
-          { name: "PC", price: "$77.28", affiliateLink: "https://www.g2a.com/n/549" },
-          { name: "Xbox Series X|S", price: "$77.28", affiliateLink: "https://www.g2a.com/n/549" }
+          { name: "PC", price: "$99.99", affiliateLink: "https://www.g2a.com/n/549" },
+          { name: "Xbox Series X|S", price: "$99.99", affiliateLink: "https://www.g2a.com/n/549" }
         ]
       },
       {
         name: "Premium Edition",
         variants: [
-          { name: "PC", price: "$96.84", affiliateLink: "https://www.g2a.com/n/550" },
-          { name: "Xbox Series X|S", price: "$96.84", affiliateLink: "https://www.g2a.com/n/550" }
+          { name: "PC", price: "$119.99", affiliateLink: "https://www.g2a.com/n/550" },
+          { name: "Xbox Series X|S", price: "$119.99", affiliateLink: "https://www.g2a.com/n/550" }
         ]
       }
     ],
@@ -479,7 +479,7 @@ const products = [
   {
     name: "CONTROL Resonant",
     platform: "PC · Xbox Series X|S",
-    price: "$45.42",
+    price: "",
     code: "CONTROLRESONANT",
     image: "control-resonant.jpg",
     genre: "أكشن · مغامرة وتقمص أدوار",
@@ -489,15 +489,15 @@ const products = [
       {
         name: "Standard Edition",
         variants: [
-          { name: "PC", price: "$45.42", affiliateLink: "https://www.g2a.com/n/551" },
-          { name: "Xbox Series X|S", price: "$55.51", affiliateLink: "https://www.g2a.com/n/552" }
+          { name: "PC", price: "$59.99", affiliateLink: "https://www.g2a.com/n/551" },
+          { name: "Xbox Series X|S", price: "$59.99", affiliateLink: "https://www.g2a.com/n/552" }
         ]
       },
       {
         name: "Deluxe Edition",
         variants: [
-          { name: "PC", price: "$50.96", affiliateLink: "https://www.g2a.com/n/553" },
-          { name: "Xbox Series X|S", price: "$60.13", affiliateLink: "https://www.g2a.com/n/554" }
+          { name: "PC", price: "$69.99", affiliateLink: "https://www.g2a.com/n/553" },
+          { name: "Xbox Series X|S", price: "$69.99", affiliateLink: "https://www.g2a.com/n/554" }
         ]
       }
     ],
@@ -525,7 +525,7 @@ const products = [
   {
     name: "Fable",
     platform: "PC · Xbox Series X|S",
-    price: "$66.10",
+    price: "",
     code: "FABLE",
     image: "fable.jpg",
     genre: "أكشن · تقمص أدوار",
@@ -536,15 +536,15 @@ const products = [
       {
         name: "Standard Edition",
         variants: [
-          { name: "PC", price: "$66.10", affiliateLink: "https://www.g2a.com/n/545" },
-          { name: "Xbox Series X|S", price: "$66.10", affiliateLink: "https://www.g2a.com/n/545" }
+          { name: "PC", price: "$69.99", affiliateLink: "https://www.g2a.com/n/545" },
+          { name: "Xbox Series X|S", price: "$69.99", affiliateLink: "https://www.g2a.com/n/545" }
         ]
       },
       {
         name: "Premium Edition",
         variants: [
-          { name: "PC", price: "$89.73", affiliateLink: "https://www.g2a.com/n/546" },
-          { name: "Xbox Series X|S", price: "$89.73", affiliateLink: "https://www.g2a.com/n/546" }
+          { name: "PC", price: "$99.99", affiliateLink: "https://www.g2a.com/n/546" },
+          { name: "Xbox Series X|S", price: "$99.99", affiliateLink: "https://www.g2a.com/n/546" }
         ]
       }
     ],
@@ -556,7 +556,7 @@ const products = [
   {
     name: "Tomb Raider: Legacy of Atlantis",
     platform: "PC",
-    price: "$65.05",
+    price: "",
     code: "TOMBRAIDERATLANTIS",
     image: "tomb-raider-legacy-of-atlantis-trimmed.jpg",
     genre: "مغامرة · أكشن",
@@ -567,7 +567,7 @@ const products = [
       {
         name: "Standard Edition",
         variants: [
-          { name: "PC", price: "$65.05", affiliateLink: "https://www.g2a.com/n/544" }
+          { name: "PC", price: "$59.99", affiliateLink: "https://www.g2a.com/n/544" }
         ]
       }
     ],
@@ -579,7 +579,7 @@ const products = [
   {
     name: "Metro 2039",
     platform: "PC",
-    price: "$62.90",
+    price: "",
     code: "METRO2039",
     image: "metro-2039.jpg",
     genre: "تصويب · بقاء",
@@ -590,13 +590,13 @@ const products = [
       {
         name: "Standard Edition",
         variants: [
-          { name: "PC", price: "$62.90", affiliateLink: "https://www.g2a.com/n/542" }
+          { name: "PC", price: "$69.99", affiliateLink: "https://www.g2a.com/n/542" }
         ]
       },
       {
         name: "Deluxe Edition",
         variants: [
-          { name: "PC", price: "$91.99", affiliateLink: "https://www.g2a.com/n/543" }
+          { name: "PC", price: "$99.99", affiliateLink: "https://www.g2a.com/n/543" }
         ]
       }
     ],
