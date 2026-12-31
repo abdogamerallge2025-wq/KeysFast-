@@ -163,7 +163,7 @@ const products = [
   {
     name: "Gears of War: E-Day",
     platform: "Xbox · PC",
-    price: "$45.79",
+    price: "",
     code: "GOW",
     image: "gears-of-war-e-day.jpg",
     featuredImage: "featured-gears-of-war-e-day.jpg",
@@ -174,8 +174,8 @@ const products = [
       {
         name: "Standard Edition",
         variants: [
-          { name: "PC", price: "$45.79", affiliateLink: "https://www.g2a.com/n/zas" },
-          { name: "Xbox", price: "$55.70", affiliateLink: "https://www.g2a.com/n/daz" }
+          { name: "PC", price: "$69.99", affiliateLink: "https://www.g2a.com/n/zas" },
+          { name: "Xbox", price: "$69.99", affiliateLink: "https://www.g2a.com/n/daz" }
         ]
       },
       {
