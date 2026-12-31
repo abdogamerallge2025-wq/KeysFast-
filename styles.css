@@ -364,9 +364,18 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .affiliate-btn { min-height: 48px; display: inline-flex; align-items: center; justify-content: center; gap: 12px; border: 0; border-radius: 10px; background: linear-gradient(135deg,#8b5cff,#7450df); color: white; text-decoration: none; cursor: pointer; padding: 0 18px; font-family: inherit; font-weight: 800; }
 .cart-add-btn { min-height: 48px; border: 1px solid rgba(255,255,255,.12); border-radius: 10px; background: #252936; color: white; cursor: pointer; padding: 0 16px; font-family: inherit; font-weight: 800; }
 .affiliate-options { display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-start; }
-.variant-btn { min-width: 205px; direction: rtl; justify-content: space-between; }
+.edition-price-value { display: flex; flex-direction: column; align-items: flex-start; }
+.promo-price-stack { display: inline-flex; flex-direction: column; align-items: center; gap: 2px; line-height: 1.15; }
+.edition-option .promo-price-stack, .edition-price-value .promo-price-stack { align-items: flex-start; }
+.promo-price-strike { text-decoration: line-through; text-decoration-thickness: 2px; text-decoration-color: #ff6b9d; }
+.edition-price-value .promo-price-strike { color: var(--text); }
+.promo-label { font-size: 10px; font-weight: 800; letter-spacing: 0.08em; text-transform: lowercase; color: #56d36c; line-height: 1; direction: ltr; }
+.variant-btn { min-width: 205px; min-height: 54px; padding: 7px 16px; direction: rtl; justify-content: space-between; }
 .variant-btn.is-pending { opacity: .55; cursor: not-allowed; }
 .variant-btn strong { direction: ltr; font-size: 15px; }
+.variant-btn .promo-price-strike { text-decoration-color: #ffe07d; }
+.variant-btn .promo-label { color: #b7f7c4; }
+.edition-option.active .promo-label { color: #8ff0a4; }
 
 .promo {
   height: 220px;
